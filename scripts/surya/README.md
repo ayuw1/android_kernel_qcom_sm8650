@@ -72,6 +72,25 @@ androidboot.init_fatal_reboot_target=recovery`.
   and hung (60s timeout) — expected, since the GIC/clock/UART
   described by the surya DTS do not exist on virt. Neither result is
   a hardware boot test.
+- Hybrid surya-on-virt test (same harness; QEMU has no SM7150
+  machine, so the surya DTB is patched only where virt physically
+  differs — GICv3/PL011/PSCI-HVC/timer/DRAM — see
+  `qemu-test/SURYA-QEMU-SYNC-REPORT.md` for the full divergence
+  list): with those platform patches the surya DTB boots the zip
+  Image to userspace init; variant C (CPU `reg` MPIDRs rewritten to
+  virt's flat 0..7) also boots all 8 CPUs via PSCI. Variants A/B keep
+  the surya MPIDR encoding (`0x0,0x100,...,0x700`) and stop at CPU0
+  (PSCI `CPU_ON` returns -22 for virt's MPIDRs) — an expected
+  platform divergence, not a DTS bug.
+- DTS/driver/config sync audit (`qemu-test/audit_sync.py`, output
+  `qemu-test/logs/sync-audit.md`): 0 structural errors after fixes.
+  The audit caught real DTS bugs now fixed in `sm7150.dtsi`: missing
+  `/psci` node; 2-word `reg` groups on intc/pdc/rpmh-rsc under the
+  (2,2) soc bus (MMIO ranges would decode incorrectly on hardware);
+  an empty `/psi` junk node (removed); an APSS watchdog node with no
+  driver in this tree (now `status = "disabled"`). NOTE: the
+  committed AnyKernel zip's `dtb` predates these DTS fixes — rebuild
+  the zip with `scripts/surya/build.sh zip` before flashing.
 - Getting the generic-defconfig kernel to link on this ACK tree
   required fragment-only fixes (see surya.fragment comments):
   disable drivers that are broken in this tree regardless of SoC
@@ -126,10 +145,13 @@ the vendor techpack. A booting-to-UI 6.1 surya needs either a techpack
 backport or upstream DRM/CamSS drivers **plus** a matching userspace,
 which is a multi-month effort, not a DTS change.
 
-QEMU note: QEMU's `virt` machine cannot validate this DTS (different
-GIC/clock/platform devices), and no QEMU is installed in the sandbox,
-so no QEMU boot claim is made. A generic-config Image smoke boot
-under QEMU would only prove the generic kernel code, not surya.
+QEMU note: QEMU's `virt` machine cannot validate Qualcomm drivers
+against real MMIO/clocks (different GIC/clock/platform devices, no
+SM7150 machine model). What it does validate, per the hybrid test
+above, is that the Image + surya DTB structure execute on an ARMv8
+machine and where exactly the surya DTB diverges from a generic
+platform. No hardware boot claim is made from QEMU results. See
+`qemu-test/SURYA-QEMU-SYNC-REPORT.md`.
 
 **For a daily-bootable surya kernel today, use the 5.4 port this work
 is based on.** This 6.1 branch is the bring-up starting point:
