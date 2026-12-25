@@ -135,10 +135,24 @@ DRIVER-DISABLED=1 (osm-l3), NO-DRIVER=2 (the two interconnects above).
 - Booting on real surya hardware. Hybrid-QEMU success proves the Image
   + surya DTB structure execute on an ARMv8 virt platform; it says
   nothing about Qualcomm drivers against real MMIO/clocks/PMICs.
-- The committed AnyKernel zip's `dtb` **predates** the DTS fixes above
-  (it still has the broken `reg` groups and no `/psci`). Rebuilding the
-  zip with `scripts/surya/build.sh zip` (needs the clang/host toolchain
-  bootstrapped again in a fresh sandbox) is the next step.
+- The committed AnyKernel zip's `dtb` was rebuilt from the fixed DTS
+  with the dtb-only fallback (`build_dtb_only.py`: kernel-style
+  `gcc -E` + Zephyr dtlib + this directory's FDT emitter, because the
+  sandbox has no flex/bison to build the kernel dtc). A semantic
+  tree-compare against the previous dtc-built blob shows exactly the
+  intended changes (added `/psci`, removed `/psi`, three `reg` fixes,
+  watchdog `status`), no `__symbols__` node (dtc `-@` artefact the
+  kernel does not need), and the hybrid tests above pass unchanged
+  with the new dtb. `Image.gz` in the zip is byte-identical to the
+  previous build (DTS edits cannot affect the kernel binary). The
+  canonical full rebuild (`scripts/surya/build.sh zip`) still needs
+  the clang/host toolchain bootstrapped in a fresh sandbox.
+- One builder lesson, observed the hard way: hybrid-building from a
+  dtb that already has `/psci` must *replace* that node, not append a
+  second one — duplicate node names make QEMU refuse the DTB at
+  startup (`qemu_fdt_add_subnode: Failed to create subnode /psci:
+  FDT_ERR_EXISTS`). `make_hybrid_dtb.py` now replaces existing psci
+  nodes.
 - Display/camera/GPU/audio/USB3/touch drivers for SM7150 do not exist
   in this tree at all (stage-1 scope, unchanged by this work).
 

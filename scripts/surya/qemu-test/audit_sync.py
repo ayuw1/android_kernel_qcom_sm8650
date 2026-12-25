@@ -370,6 +370,11 @@ def main():
         errors.append("CPUs use enable-method from DT but no /psci node "
                       "exists in the surya DTS (psci probe will fail; "
                       "secondary CPUs cannot be brought up via PSCI)")
+    elif cpu_nodes and not any(n.path == "/psci" for n in psci_nodes):
+        # kernel finds arm,psci* anywhere (of_find_matching_node), but
+        # upstream convention/dt-schema expect it at /psci
+        errors.append("psci node exists at %s, not at root /psci"
+                      % psci_nodes[0].path)
     timer_nodes = [n for n in nodes
                    if "arm,armv8-timer" in n.compatibles]
     if not timer_nodes:

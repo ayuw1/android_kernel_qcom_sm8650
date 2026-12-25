@@ -88,9 +88,16 @@ androidboot.init_fatal_reboot_target=recovery`.
   `/psci` node; 2-word `reg` groups on intc/pdc/rpmh-rsc under the
   (2,2) soc bus (MMIO ranges would decode incorrectly on hardware);
   an empty `/psi` junk node (removed); an APSS watchdog node with no
-  driver in this tree (now `status = "disabled"`). NOTE: the
-  committed AnyKernel zip's `dtb` predates these DTS fixes — rebuild
-  the zip with `scripts/surya/build.sh zip` before flashing.
+  driver in this tree (now `status = "disabled"`). The committed
+  zip's `dtb` was rebuilt from the fixed DTS (dtb-only rebuild via
+  `qemu-test/build_dtb_only.py` — gcc -E + dtlib fallback, since the
+  sandbox has no flex/bison for the kernel dtc; tree-compare against
+  the old dtc-built blob shows only the intended changes, and the
+  hybrid QEMU tests pass with it). `Image.gz` is byte-identical to
+  the previous build (DTS edits do not affect the kernel binary;
+  sha256 `9625e98b…`). A full `scripts/surya/build.sh zip` rebuild
+  remains the canonical path when the clang/host toolchain is
+  available.
 - Getting the generic-defconfig kernel to link on this ACK tree
   required fragment-only fixes (see surya.fragment comments):
   disable drivers that are broken in this tree regardless of SoC

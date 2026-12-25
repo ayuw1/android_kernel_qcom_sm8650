@@ -30,12 +30,12 @@ Nodes parsed: 95; distinct compatibles: 54; nodes with compatible: 64
 | /cpus/cpu@700 | arm,cortex-a76 | okay(default) | ARCH |
 | /cpus/cpu@700/l2-cache | arm,arch-cache | okay(default) | ARCH |
 | /cpus/l3-cache | arm,arch-cache | okay(default) | ARCH |
+| /psci | arm,psci-1.0 | okay(default) | OK |
 | /soc | simple-bus | okay(default) | OK |
 | /soc/reserved-memory/qseecom_region@9e400000 | shared-dma-pool | okay(default) | OK |
 | /soc/interrupt-controller@17a00000 | arm,gic-v3 | okay(default) | OK |
 | /soc/interrupt-controller@b220000 | qcom,sm6150-pdc<br>qcom,pdc | okay(default) | OK |
 | /soc/timer | arm,armv8-timer | okay(default) | OK |
-| /soc/psci | arm,psci-1.0 | okay(default) | OK |
 | /soc/sleep-clk | fixed-clock | okay(default) | OK |
 | /soc/xo-board | fixed-clock | okay(default) | OK |
 | /soc/rsc@18200000 | qcom,rpmh-rsc | okay(default) | OK |

@@ -291,12 +291,21 @@ def main():
     #     surya hardware uses method=smc via EL3 firmware -- see DTS fix)
     virt_psci = find_by_compatible(virt, ["arm,psci"])[0]
     psci = copy.deepcopy(virt_psci)
+    # The surya DTS ships its own /psci (method=smc, for hardware).
+    # Replace it instead of appending a second "psci" node: duplicate
+    # node names make QEMU reject the DTB at startup
+    # (qemu_fdt_add_subnode: Failed to create subnode /psci: FDT_ERR_EXISTS).
+    n_replaced = 0
+    for old_psci in find_by_compatible(surya, ["arm,psci"]):
+        old_psci.parent.children.remove(old_psci)
+        n_replaced += 1
     psci.parent = surya
     surya.children.append(psci)
-    applied.append("psci: copied from virt (%s, method=%s); surya DTS now "
-                   "has its own node with method=smc for hardware"
+    applied.append("psci: copied from virt (%s, method=%s); replaced %d "
+                   "existing surya psci node(s) (DTS node uses method=smc "
+                   "for hardware)"
                    % (psci.strings("compatible"),
-                      psci.strings("method")))
+                      psci.strings("method"), n_replaced))
 
     # --- Arch timer interrupts: take virt encoding (same PPIs, virt GIC
     #     #interrupt-cells=3 layout) so PPI routing matches the patched GIC

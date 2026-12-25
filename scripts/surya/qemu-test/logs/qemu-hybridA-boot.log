@@ -8,7 +8,7 @@
 [    0.000000] efi: UEFI not found.
 [    0.000000] NUMA: No NUMA configuration found
 [    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
-[    0.000000] NUMA: NODE_DATA [mem 0xbfbeb880-0xbfbedfff]
+[    0.000000] NUMA: NODE_DATA [mem 0xbfbee880-0xbfbf0fff]
 [    0.000000] Zone ranges:
 [    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
 [    0.000000]   DMA32    empty
@@ -41,7 +41,7 @@
 [    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
 [    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
 [    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
-[    0.000000] Memory: 1964880K/2097152K available (32896K kernel code, 6310K rwdata, 15836K rodata, 2560K init, 721K bss, 99504K reserved, 32768K cma-reserved)
+[    0.000000] Memory: 1964904K/2097152K available (32896K kernel code, 6310K rwdata, 15836K rodata, 2560K init, 721K bss, 99480K reserved, 32768K cma-reserved)
 [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
 [    0.000000] trace event string verifier disabled
 [    0.000000] rcu: Preemptible hierarchical RCU implementation.
@@ -65,285 +65,285 @@
 [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
 [    0.000000] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
 [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000066] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.014938] Console: colour dummy device 80x25
-[    0.018757] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
-[    0.019296] pid_max: default: 32768 minimum: 301
-[    0.020545] LSM: Security Framework initializing
-[    0.025934] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.026271] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[    0.072190] Early cacheinfo failed, ret = -22
-[    0.082175] cblist_init_generic: Setting adjustable number of callback queues.
-[    0.082469] cblist_init_generic: Setting shift to 3 and lim to 1 rcu_task_cpu_ids=8.
-[    0.083078] cblist_init_generic: Setting adjustable number of callback queues.
-[    0.083296] cblist_init_generic: Setting shift to 3 and lim to 1 rcu_task_cpu_ids=8.
-[    0.085760] rcu: Hierarchical SRCU implementation.
-[    0.085993] rcu: 	Max phase no-delay instances is 1000.
-[    0.090632] Platform MSI: its@8080000 domain created
-[    0.091516] PCI/MSI: /intc@8000000/its@8080000 domain created
-[    0.092349] fsl-mc MSI: its@8080000 domain created
-[    0.095802] EFI services will not be available.
-[    0.098221] smp: Bringing up secondary CPUs ...
-[    0.105389] psci: failed to boot CPU1 (-22)
-[    0.105601] CPU1: failed to boot: -22
-[    0.112869] psci: failed to boot CPU2 (-22)
-[    0.113054] CPU2: failed to boot: -22
-[    0.114186] psci: failed to boot CPU3 (-22)
-[    0.114340] CPU3: failed to boot: -22
-[    0.115824] psci: failed to boot CPU4 (-22)
-[    0.115965] CPU4: failed to boot: -22
-[    0.117490] psci: failed to boot CPU5 (-22)
-[    0.117632] CPU5: failed to boot: -22
-[    0.118750] psci: failed to boot CPU6 (-22)
-[    0.118913] CPU6: failed to boot: -22
-[    0.120473] psci: failed to boot CPU7 (-22)
-[    0.120611] CPU7: failed to boot: -22
-[    0.120863] smp: Brought up 1 node, 1 CPU
-[    0.121008] SMP: Total of 1 processors activated.
-[    0.121259] CPU features: detected: 32-bit EL0 Support
-[    0.121491] CPU features: detected: CRC32 instructions
-[    0.124369] CPU: All CPU(s) started at EL1
-[    0.124583] alternatives: applying system-wide alternatives
-[    0.159467] devtmpfs: initialized
-[    0.183397] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
-[    0.183914] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
-[    0.190245] pinctrl core: initialized pinctrl subsystem
-[    0.206679] DMI not present or invalid.
-[    0.215910] NET: Registered PF_NETLINK/PF_ROUTE protocol family
-[    0.231588] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
-[    0.233479] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.234396] audit: initializing netlink subsys (disabled)
-[    0.242349] audit: type=2000 audit(0.204:1): state=initialized audit_enabled=0 res=1
-[    0.246364] thermal_sys: Registered thermal governor 'step_wise'
-[    0.246440] thermal_sys: Registered thermal governor 'power_allocator'
-[    0.247321] cpuidle: using governor menu
-[    0.248870] NET: Registered PF_QIPCRTR protocol family
-[    0.256285] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
-[    0.257360] ASID allocator initialised with 65536 entries
-[    0.265034] Serial: AMBA PL011 UART driver
-[    0.274711] cmd-db soc:cmd-db@0xc3f000c: failed to acquire memory region
-[    0.275554] cmd-db: probe of soc:cmd-db@0xc3f000c failed with error -22
-[    0.296137] Bad part number
-[    0.296561] qnoc-sm6150: probe of soc:interconnect@9680000 failed with error -61
-[    0.297596] Bad part number
-[    0.297705] Bad part number
-[    0.297827] Bad part number
-[    0.298635] Bad part number
-[    0.298734] Bad part number
-[    0.298846] qnoc-sm6150: probe of soc:interconnect@0 failed with error -22
-[    0.299568] qnoc-sm6150: probe of soc:interconnect-camnoc-virt failed with error -22
-[    0.318361] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
-[    0.320873] printk: console [ttyAMA0] enabled
-[    0.320873] printk: console [ttyAMA0] enabled
-[    0.321931] printk: bootconsole [pl11] disabled
-[    0.321931] printk: bootconsole [pl11] disabled
-[    0.337690] KASLR disabled due to lack of seed
-[    0.394497] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
-[    0.394751] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
-[    0.394970] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
-[    0.395132] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
-[    0.395285] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
-[    0.395440] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
-[    0.395587] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
-[    0.395741] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
-[    0.554537] raid6: neonx8   gen()  3153 MB/s
-[    0.694767] raid6: neonx4   gen()  3214 MB/s
-[    0.835263] raid6: neonx2   gen()  2404 MB/s
-[    0.975822] raid6: neonx1   gen()  1356 MB/s
-[    1.116602] raid6: int64x8  gen()  1741 MB/s
-[    1.256893] raid6: int64x4  gen()  2114 MB/s
-[    1.397822] raid6: int64x2  gen()  1975 MB/s
-[    1.537849] raid6: int64x1  gen()  1514 MB/s
-[    1.538132] raid6: using algorithm neonx4 gen() 3214 MB/s
-[    1.688751] raid6: .... xor() 1256 MB/s, rmw enabled
-[    1.689136] raid6: using neon recovery algorithm
-[    1.697581] ACPI: Interpreter disabled.
-[    1.719110] msm_serial: driver initialized
-[    1.720713] iommu: Default domain type: Translated 
-[    1.720955] iommu: DMA domain TLB invalidation policy: strict mode 
-[    1.724249] SCSI subsystem initialized
-[    1.734106] usbcore: registered new interface driver usbfs
-[    1.739540] usbcore: registered new interface driver hub
-[    1.740027] usbcore: registered new device driver usb
-[    1.747617] mc: Linux media interface: v0.10
-[    1.748128] videodev: Linux video capture interface: v2.00
-[    1.749436] pps_core: LinuxPPS API ver. 1 registered
-[    1.749586] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
-[    1.749968] PTP clock support registered
-[    1.755903] EDAC MC: Ver: 3.0.0
-[    1.773989] FPGA manager framework
-[    1.775584] Advanced Linux Sound Architecture Driver Initialized.
-[    1.809648] Bluetooth: Core ver 2.22
-[    1.810323] NET: Registered PF_BLUETOOTH protocol family
-[    1.810489] Bluetooth: HCI device and connection manager initialized
-[    1.811032] Bluetooth: HCI socket layer initialized
-[    1.811252] Bluetooth: L2CAP socket layer initialized
-[    1.811658] Bluetooth: SCO socket layer initialized
-[    1.818524] nfc: nfc_init: NFC Core ver 0.1
-[    1.819294] NET: Registered PF_NFC protocol family
-[    1.826088] vgaarb: loaded
-[    1.829865] clocksource: Switched to clocksource arch_sys_counter
-[    1.837315] VFS: Disk quotas dquot_6.6.0
-[    1.842463] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
-[    1.852200] pnp: PnP ACPI: disabled
-[    1.884717] NET: Registered PF_INET protocol family
-[    1.887343] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
-[    1.905966] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
-[    1.906537] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
-[    1.906869] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    1.908628] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
-[    1.909212] TCP: Hash tables configured (established 16384 bind 16384)
-[    1.915466] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
-[    1.916164] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
-[    1.927098] NET: Registered PF_UNIX/PF_LOCAL protocol family
-[    1.937380] RPC: Registered named UNIX socket transport module.
-[    1.937910] RPC: Registered udp transport module.
-[    1.938091] RPC: Registered tcp transport module.
-[    1.938211] RPC: Registered tcp NFSv4.1 backchannel transport module.
-[    1.945883] PCI: CLS 0 bytes, default 64
-[    1.954878] Unpacking initramfs...
-[    1.961568] Initialise system trusted keyrings
-[    1.974342] workingset: timestamp_bits=42 max_order=19 bucket_order=0
-[    2.015667] squashfs: version 4.0 (2009/01/31) Phillip Lougher
-[    2.023868] NFS: Registering the id_resolver key type
-[    2.024627] Key type id_resolver registered
-[    2.024822] Key type id_legacy registered
-[    2.029838] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
-[    2.030831] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
-[    2.037897] fuse: init (API version 7.38)
-[    2.039655] 9p: Installing v9fs 9p2000 file system support
-[    2.112922] NET: Registered PF_ALG protocol family
-[    2.113387] xor: measuring software checksum speed
-[    2.119089]    8regs           :  2532 MB/sec
-[    2.120134]    32regs          :  3879 MB/sec
-[    2.125697]    arm64_neon      :  2226 MB/sec
-[    2.125929] xor: using function: 32regs (3879 MB/sec)
-[    2.126114] Key type asymmetric registered
-[    2.126573] Asymmetric key parser 'x509' registered
-[    2.127138] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 239)
-[    2.127684] io scheduler mq-deadline registered
-[    2.127947] io scheduler kyber registered
-[    2.137092] /soc/interrupt-controller@b220000: unable to map PDC registers
-[    2.207459] IPMI message handler: version 39.2
-[    2.208061] ipmi device interface
-[    2.214151] ipmi_si: IPMI System Interface driver
-[    2.215911] ipmi_si: Unable to find any System Interface(s)
-[    2.230319] EINJ: ACPI disabled.
-[    2.295011] qcom_aoss_qmp soc:power-controller@1820000: invalid resource
-[    2.295319] qcom_aoss_qmp: probe of soc:power-controller@1820000 failed with error -22
-[    2.301757] qcom-llcc soc:cache-controller@9200000: invalid resource
-[    2.302171] qcom-llcc: probe of soc:cache-controller@9200000 failed with error -22
-[    2.338727] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
-[    2.345394] SuperH (H)SCI(F) driver initialized
-[    2.460945] loop: module loaded
-[    2.554646] megasas: 07.719.03.00-rc1
-[    2.557746] mpt3sas version 43.100.00.00 loaded
-[    2.585732] SPI driver spidev has no spi_device_id for qcom,spi-msm-codec-slave
-[    2.620045] tun: Universal TUN/TAP device driver, 1.6
-[    2.626879] CAN device driver interface
-[    2.642965] thunder_xcv, ver 1.0
-[    2.643215] thunder_bgx, ver 1.0
-[    2.643369] nicpf, ver 1.0
-[    2.646693] hns3: Hisilicon Ethernet Network Driver for Hip08 Family - version
-[    2.646969] hns3: Copyright (c) 2017 Huawei Corporation.
-[    2.647796] hclge is initializing
-[    2.648067] e1000: Intel(R) PRO/1000 Network Driver
-[    2.648220] e1000: Copyright (c) 1999-2006 Intel Corporation.
-[    2.648529] e1000e: Intel(R) PRO/1000 Network Driver
-[    2.648676] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
-[    2.648992] igb: Intel(R) Gigabit Ethernet Network Driver
-[    2.649140] igb: Copyright (c) 2007-2014 Intel Corporation.
-[    2.649354] igbvf: Intel(R) Gigabit Virtual Function Network Driver
-[    2.649528] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
-[    2.654565] sky2: driver version 1.30
-[    2.665630] pegasus: Pegasus/Pegasus II USB Ethernet driver
-[    2.670164] usbcore: registered new interface driver pegasus
-[    2.670404] usbcore: registered new interface driver rtl8150
-[    2.670603] usbcore: registered new device driver r8152-cfgselector
-[    2.670833] usbcore: registered new interface driver r8152
-[    2.671055] usbcore: registered new interface driver lan78xx
-[    2.671301] usbcore: registered new interface driver asix
-[    2.671511] usbcore: registered new interface driver ax88179_178a
-[    2.671753] usbcore: registered new interface driver cdc_ether
-[    2.672011] usbcore: registered new interface driver dm9601
-[    2.672230] usbcore: registered new interface driver CoreChips
-[    2.672514] usbcore: registered new interface driver smsc75xx
-[    2.672735] usbcore: registered new interface driver smsc95xx
-[    2.672997] usbcore: registered new interface driver net1080
-[    2.673206] usbcore: registered new interface driver plusb
-[    2.673441] usbcore: registered new interface driver cdc_subset
-[    2.677512] usbcore: registered new interface driver zaurus
-[    2.677957] usbcore: registered new interface driver MOSCHIP usb-ethernet driver
-[    2.678206] usbcore: registered new interface driver cdc_ncm
-[    2.678398] usbcore: registered new interface driver r8153_ecm
-[    2.679293] VFIO - User Level meta-driver version: 0.3
-[    2.690144] usbcore: registered new interface driver cdc_acm
-[    2.690378] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
-[    2.690889] usbcore: registered new interface driver usb-storage
-[    2.691753] usbcore: registered new interface driver cp210x
-[    2.692258] usbserial: USB Serial support registered for cp210x
-[    2.692576] usbcore: registered new interface driver ftdi_sio
-[    2.692773] usbserial: USB Serial support registered for FTDI USB Serial Device
-[    2.693036] usbcore: registered new interface driver option
-[    2.693247] usbserial: USB Serial support registered for GSM modem (1-port)
-[    2.704851] i2c_dev: i2c /dev entries driver
-[    2.716107] usbcore: registered new interface driver uvcvideo
-[    2.730002] device-mapper: ioctl: 4.47.0-ioctl (2022-07-28) initialised: dm-devel@redhat.com
-[    2.731470] Bluetooth: HCI UART driver ver 2.3
-[    2.731901] Bluetooth: HCI UART protocol H4 registered
-[    2.732166] Bluetooth: HCI UART protocol LL registered
-[    2.732591] Bluetooth: HCI UART protocol Broadcom registered
-[    2.732851] Bluetooth: HCI UART protocol QCA registered
-[    2.733045] Bluetooth: HCI UART protocol Marvell registered
-[    2.733268] usbcore: registered new interface driver btusb
-[    2.739113] sdhci: Secure Digital Host Controller Interface driver
-[    2.739318] sdhci: Copyright(c) Pierre Ossman
-[    2.740707] Synopsys Designware Multimedia Card Interface Driver
-[    2.742991] sdhci-pltfm: SDHCI platform and OF driver helper
-[    2.748723] ledtrig-cpu: registered to indicate activity on CPUs
-[    2.758411] usbcore: registered new interface driver usbhid
-[    2.758701] usbhid: USB HID core driver
-[    2.760965] ashmem: initialized
-[    2.768965] SPI driver st-magn-spi has no spi_device_id for st,lis3mdl-magn
-[    2.769219] SPI driver st-magn-spi has no spi_device_id for st,lsm303agr-magn
-[    2.769400] SPI driver st-magn-spi has no spi_device_id for st,lsm9ds1-magn
-[    2.775444]  cs_system_cfg: CoreSight Configuration manager initialised
-[    2.782165] gnss: GNSS driver registered with major 499
-[    2.810727] GACT probability NOT on
-[    2.811548] Mirror/redirect action on
-[    2.819354] IPVS: Registered protocols ()
-[    2.819771] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
-[    2.821946] IPVS: ipvs loaded.
-[    2.825530] NET: Registered PF_INET6 protocol family
-[    2.838694] Segment Routing with IPv6
-[    2.839113] In-situ OAM (IOAM) with IPv6
-[    2.840899] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
-[    2.845375] NET: Registered PF_PACKET protocol family
-[    2.847287] Bridge firewalling registered
-[    2.848725] can: controller area network core
-[    2.849499] NET: Registered PF_CAN protocol family
-[    2.849896] can: raw protocol
-[    2.850288] can: broadcast manager protocol
-[    2.850662] can: netlink gateway - max_hops=1
-[    2.851309] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
-[    2.851562] Bluetooth: HIDP socket layer initialized
-[    2.852656] 8021q: 802.1Q VLAN Support v1.8
-[    2.854707] 9pnet: Installing 9P2000 support
-[    2.855288] Key type dns_resolver registered
-[    2.857203] registered taskstats version 1
-[    2.857637] Loading compiled-in X.509 certificates
-[    2.864996] Btrfs loaded, crc32c=crc32c-generic, zoned=no, fsverity=no
-[    2.898703] Bad part number
-[    2.898939] Bad part number
-[    2.899034] Bad part number
-[    2.935548] Bad part number
-[    2.935730] Bad part number
-[    2.935840] Bad part number
-[    2.958747] clk: Disabling unused clocks
-[    2.959991] ALSA device list:
-[    2.960171]   No soundcards found.
-[    2.966712] uart-pl011 9000000.pl011: no DMA platform data
-[    3.172124] Freeing unused kernel memory: 2560K
-[    3.175630] Run /init as init process
+[    0.000070] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.015198] Console: colour dummy device 80x25
+[    0.018670] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.019615] pid_max: default: 32768 minimum: 301
+[    0.021103] LSM: Security Framework initializing
+[    0.026728] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.027124] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.077774] Early cacheinfo failed, ret = -22
+[    0.088704] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.089032] cblist_init_generic: Setting shift to 3 and lim to 1 rcu_task_cpu_ids=8.
+[    0.089688] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.089949] cblist_init_generic: Setting shift to 3 and lim to 1 rcu_task_cpu_ids=8.
+[    0.092763] rcu: Hierarchical SRCU implementation.
+[    0.093023] rcu: 	Max phase no-delay instances is 1000.
+[    0.097572] Platform MSI: its@8080000 domain created
+[    0.098425] PCI/MSI: /intc@8000000/its@8080000 domain created
+[    0.099363] fsl-mc MSI: its@8080000 domain created
+[    0.102751] EFI services will not be available.
+[    0.106022] smp: Bringing up secondary CPUs ...
+[    0.116320] psci: failed to boot CPU1 (-22)
+[    0.116565] CPU1: failed to boot: -22
+[    0.125024] psci: failed to boot CPU2 (-22)
+[    0.125228] CPU2: failed to boot: -22
+[    0.127094] psci: failed to boot CPU3 (-22)
+[    0.127256] CPU3: failed to boot: -22
+[    0.128540] psci: failed to boot CPU4 (-22)
+[    0.128723] CPU4: failed to boot: -22
+[    0.130611] psci: failed to boot CPU5 (-22)
+[    0.130754] CPU5: failed to boot: -22
+[    0.132312] psci: failed to boot CPU6 (-22)
+[    0.132458] CPU6: failed to boot: -22
+[    0.133672] psci: failed to boot CPU7 (-22)
+[    0.133847] CPU7: failed to boot: -22
+[    0.134084] smp: Brought up 1 node, 1 CPU
+[    0.134222] SMP: Total of 1 processors activated.
+[    0.134479] CPU features: detected: 32-bit EL0 Support
+[    0.135165] CPU features: detected: CRC32 instructions
+[    0.137965] CPU: All CPU(s) started at EL1
+[    0.138131] alternatives: applying system-wide alternatives
+[    0.179449] devtmpfs: initialized
+[    0.204650] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.205257] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.212605] pinctrl core: initialized pinctrl subsystem
+[    0.230967] DMI not present or invalid.
+[    0.241326] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.256375] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.257420] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.258315] audit: initializing netlink subsys (disabled)
+[    0.263100] audit: type=2000 audit(0.220:1): state=initialized audit_enabled=0 res=1
+[    0.269085] thermal_sys: Registered thermal governor 'step_wise'
+[    0.269161] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.270033] cpuidle: using governor menu
+[    0.271605] NET: Registered PF_QIPCRTR protocol family
+[    0.279184] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.280116] ASID allocator initialised with 65536 entries
+[    0.286569] Serial: AMBA PL011 UART driver
+[    0.296202] cmd-db soc:cmd-db@0xc3f000c: failed to acquire memory region
+[    0.296783] cmd-db: probe of soc:cmd-db@0xc3f000c failed with error -22
+[    0.320636] Bad part number
+[    0.320893] qnoc-sm6150: probe of soc:interconnect@9680000 failed with error -61
+[    0.322210] Bad part number
+[    0.322321] Bad part number
+[    0.322401] Bad part number
+[    0.323091] Bad part number
+[    0.323189] Bad part number
+[    0.323290] qnoc-sm6150: probe of soc:interconnect@0 failed with error -22
+[    0.324076] qnoc-sm6150: probe of soc:interconnect-camnoc-virt failed with error -22
+[    0.341177] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.343638] printk: console [ttyAMA0] enabled
+[    0.343638] printk: console [ttyAMA0] enabled
+[    0.344483] printk: bootconsole [pl11] disabled
+[    0.344483] printk: bootconsole [pl11] disabled
+[    0.357539] KASLR disabled due to lack of seed
+[    0.416091] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.416347] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.416530] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.416688] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.416865] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.417028] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.417177] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.417332] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.579274] raid6: neonx8   gen()  3143 MB/s
+[    0.721448] raid6: neonx4   gen()  3109 MB/s
+[    0.862931] raid6: neonx2   gen()  2354 MB/s
+[    1.004558] raid6: neonx1   gen()  1364 MB/s
+[    1.147204] raid6: int64x8  gen()  1821 MB/s
+[    1.288192] raid6: int64x4  gen()  1963 MB/s
+[    1.429109] raid6: int64x2  gen()  1921 MB/s
+[    1.569731] raid6: int64x1  gen()  1544 MB/s
+[    1.570041] raid6: using algorithm neonx8 gen() 3143 MB/s
+[    1.709968] raid6: .... xor() 1117 MB/s, rmw enabled
+[    1.710272] raid6: using neon recovery algorithm
+[    1.713167] ACPI: Interpreter disabled.
+[    1.727253] msm_serial: driver initialized
+[    1.728666] iommu: Default domain type: Translated 
+[    1.728896] iommu: DMA domain TLB invalidation policy: strict mode 
+[    1.735769] SCSI subsystem initialized
+[    1.743934] usbcore: registered new interface driver usbfs
+[    1.744656] usbcore: registered new interface driver hub
+[    1.745108] usbcore: registered new device driver usb
+[    1.752000] mc: Linux media interface: v0.10
+[    1.752437] videodev: Linux video capture interface: v2.00
+[    1.753491] pps_core: LinuxPPS API ver. 1 registered
+[    1.753640] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.753990] PTP clock support registered
+[    1.759967] EDAC MC: Ver: 3.0.0
+[    1.773569] FPGA manager framework
+[    1.774983] Advanced Linux Sound Architecture Driver Initialized.
+[    1.806906] Bluetooth: Core ver 2.22
+[    1.807551] NET: Registered PF_BLUETOOTH protocol family
+[    1.807722] Bluetooth: HCI device and connection manager initialized
+[    1.808286] Bluetooth: HCI socket layer initialized
+[    1.808495] Bluetooth: L2CAP socket layer initialized
+[    1.813242] Bluetooth: SCO socket layer initialized
+[    1.815759] nfc: nfc_init: NFC Core ver 0.1
+[    1.816553] NET: Registered PF_NFC protocol family
+[    1.817594] vgaarb: loaded
+[    1.824622] clocksource: Switched to clocksource arch_sys_counter
+[    1.836010] VFS: Disk quotas dquot_6.6.0
+[    1.840571] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.843178] pnp: PnP ACPI: disabled
+[    1.876117] NET: Registered PF_INET protocol family
+[    1.881443] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.898167] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    1.898682] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.898984] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.899577] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    1.901677] TCP: Hash tables configured (established 16384 bind 16384)
+[    1.903658] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    1.904299] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    1.910961] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.923800] RPC: Registered named UNIX socket transport module.
+[    1.924164] RPC: Registered udp transport module.
+[    1.924289] RPC: Registered tcp transport module.
+[    1.924405] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    1.933683] PCI: CLS 0 bytes, default 64
+[    1.938967] Unpacking initramfs...
+[    1.951044] Initialise system trusted keyrings
+[    1.965219] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[    2.004959] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    2.014607] NFS: Registering the id_resolver key type
+[    2.015334] Key type id_resolver registered
+[    2.015494] Key type id_legacy registered
+[    2.016372] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.017394] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.018555] fuse: init (API version 7.38)
+[    2.025598] 9p: Installing v9fs 9p2000 file system support
+[    2.091565] NET: Registered PF_ALG protocol family
+[    2.092004] xor: measuring software checksum speed
+[    2.100500]    8regs           :  2571 MB/sec
+[    2.101566]    32regs          :  3953 MB/sec
+[    2.103053]    arm64_neon      :  2416 MB/sec
+[    2.103230] xor: using function: 32regs (3953 MB/sec)
+[    2.103419] Key type asymmetric registered
+[    2.103919] Asymmetric key parser 'x509' registered
+[    2.104590] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 239)
+[    2.105158] io scheduler mq-deadline registered
+[    2.105356] io scheduler kyber registered
+[    2.116005] /soc/interrupt-controller@b220000: unable to map PDC registers
+[    2.185757] IPMI message handler: version 39.2
+[    2.186149] ipmi device interface
+[    2.193047] ipmi_si: IPMI System Interface driver
+[    2.194762] ipmi_si: Unable to find any System Interface(s)
+[    2.199579] EINJ: ACPI disabled.
+[    2.265279] qcom_aoss_qmp soc:power-controller@1820000: invalid resource
+[    2.265575] qcom_aoss_qmp: probe of soc:power-controller@1820000 failed with error -22
+[    2.267516] qcom-llcc soc:cache-controller@9200000: invalid resource
+[    2.267783] qcom-llcc: probe of soc:cache-controller@9200000 failed with error -22
+[    2.301175] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.313071] SuperH (H)SCI(F) driver initialized
+[    2.424278] loop: module loaded
+[    2.523718] megasas: 07.719.03.00-rc1
+[    2.528870] mpt3sas version 43.100.00.00 loaded
+[    2.546332] SPI driver spidev has no spi_device_id for qcom,spi-msm-codec-slave
+[    2.585956] tun: Universal TUN/TAP device driver, 1.6
+[    2.587734] CAN device driver interface
+[    2.602681] thunder_xcv, ver 1.0
+[    2.603152] thunder_bgx, ver 1.0
+[    2.603468] nicpf, ver 1.0
+[    2.607601] hns3: Hisilicon Ethernet Network Driver for Hip08 Family - version
+[    2.607935] hns3: Copyright (c) 2017 Huawei Corporation.
+[    2.613110] hclge is initializing
+[    2.613396] e1000: Intel(R) PRO/1000 Network Driver
+[    2.613524] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.613801] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.614038] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.614278] igb: Intel(R) Gigabit Ethernet Network Driver
+[    2.614417] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    2.614613] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[    2.614769] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[    2.615631] sky2: driver version 1.30
+[    2.631065] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    2.631371] usbcore: registered new interface driver pegasus
+[    2.631581] usbcore: registered new interface driver rtl8150
+[    2.631770] usbcore: registered new device driver r8152-cfgselector
+[    2.632059] usbcore: registered new interface driver r8152
+[    2.632263] usbcore: registered new interface driver lan78xx
+[    2.636702] usbcore: registered new interface driver asix
+[    2.637011] usbcore: registered new interface driver ax88179_178a
+[    2.637228] usbcore: registered new interface driver cdc_ether
+[    2.637421] usbcore: registered new interface driver dm9601
+[    2.637607] usbcore: registered new interface driver CoreChips
+[    2.637796] usbcore: registered new interface driver smsc75xx
+[    2.638052] usbcore: registered new interface driver smsc95xx
+[    2.638249] usbcore: registered new interface driver net1080
+[    2.638455] usbcore: registered new interface driver plusb
+[    2.638645] usbcore: registered new interface driver cdc_subset
+[    2.638868] usbcore: registered new interface driver zaurus
+[    2.639092] usbcore: registered new interface driver MOSCHIP usb-ethernet driver
+[    2.639329] usbcore: registered new interface driver cdc_ncm
+[    2.639518] usbcore: registered new interface driver r8153_ecm
+[    2.644928] VFIO - User Level meta-driver version: 0.3
+[    2.663602] usbcore: registered new interface driver cdc_acm
+[    2.663905] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    2.664343] usbcore: registered new interface driver usb-storage
+[    2.665292] usbcore: registered new interface driver cp210x
+[    2.665745] usbserial: USB Serial support registered for cp210x
+[    2.666050] usbcore: registered new interface driver ftdi_sio
+[    2.666243] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    2.666466] usbcore: registered new interface driver option
+[    2.666659] usbserial: USB Serial support registered for GSM modem (1-port)
+[    2.677047] i2c_dev: i2c /dev entries driver
+[    2.686964] usbcore: registered new interface driver uvcvideo
+[    2.699283] device-mapper: ioctl: 4.47.0-ioctl (2022-07-28) initialised: dm-devel@redhat.com
+[    2.700965] Bluetooth: HCI UART driver ver 2.3
+[    2.701346] Bluetooth: HCI UART protocol H4 registered
+[    2.701615] Bluetooth: HCI UART protocol LL registered
+[    2.701986] Bluetooth: HCI UART protocol Broadcom registered
+[    2.702215] Bluetooth: HCI UART protocol QCA registered
+[    2.702398] Bluetooth: HCI UART protocol Marvell registered
+[    2.702604] usbcore: registered new interface driver btusb
+[    2.707777] sdhci: Secure Digital Host Controller Interface driver
+[    2.708067] sdhci: Copyright(c) Pierre Ossman
+[    2.709619] Synopsys Designware Multimedia Card Interface Driver
+[    2.711391] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.717019] ledtrig-cpu: registered to indicate activity on CPUs
+[    2.725466] usbcore: registered new interface driver usbhid
+[    2.725692] usbhid: USB HID core driver
+[    2.727606] ashmem: initialized
+[    2.735648] SPI driver st-magn-spi has no spi_device_id for st,lis3mdl-magn
+[    2.735943] SPI driver st-magn-spi has no spi_device_id for st,lsm303agr-magn
+[    2.736121] SPI driver st-magn-spi has no spi_device_id for st,lsm9ds1-magn
+[    2.741952]  cs_system_cfg: CoreSight Configuration manager initialised
+[    2.748108] gnss: GNSS driver registered with major 499
+[    2.774931] GACT probability NOT on
+[    2.775700] Mirror/redirect action on
+[    2.782922] IPVS: Registered protocols ()
+[    2.783331] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    2.785411] IPVS: ipvs loaded.
+[    2.788997] NET: Registered PF_INET6 protocol family
+[    2.802248] Segment Routing with IPv6
+[    2.802632] In-situ OAM (IOAM) with IPv6
+[    2.804633] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.809330] NET: Registered PF_PACKET protocol family
+[    2.811177] Bridge firewalling registered
+[    2.812781] can: controller area network core
+[    2.813581] NET: Registered PF_CAN protocol family
+[    2.813763] can: raw protocol
+[    2.814196] can: broadcast manager protocol
+[    2.814580] can: netlink gateway - max_hops=1
+[    2.815346] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    2.815657] Bluetooth: HIDP socket layer initialized
+[    2.817147] 8021q: 802.1Q VLAN Support v1.8
+[    2.819086] 9pnet: Installing 9P2000 support
+[    2.819621] Key type dns_resolver registered
+[    2.821753] registered taskstats version 1
+[    2.822185] Loading compiled-in X.509 certificates
+[    2.829751] Btrfs loaded, crc32c=crc32c-generic, zoned=no, fsverity=no
+[    2.854086] Bad part number
+[    2.854264] Bad part number
+[    2.854339] Bad part number
+[    2.888593] Bad part number
+[    2.888755] Bad part number
+[    2.888857] Bad part number
+[    2.912170] clk: Disabling unused clocks
+[    2.913387] ALSA device list:
+[    2.913569]   No soundcards found.
+[    2.919737] uart-pl011 9000000.pl011: no DMA platform data
+[    3.111366] Freeing unused kernel memory: 2560K
+[    3.113730] Run /init as init process
 SURYA-QEMU-TEST: init reached userspace on QEMU virt
-[    3.215942] reboot: Power down
+[    3.154120] reboot: Power down

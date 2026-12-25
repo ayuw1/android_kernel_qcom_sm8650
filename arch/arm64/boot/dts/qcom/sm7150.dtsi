@@ -210,6 +210,19 @@
 		};
 	};
 
+	/*
+	 * All CPU nodes use enable-method = "psci", so the kernel looks
+	 * up the PSCI node in DT to initialise PSCI (CPU_ON etc.) and
+	 * expects it at /psci by convention. On SM7150 hardware PSCI is
+	 * exposed by Qualcomm EL3 (TZ) via SMC. (QEMU virt exposes PSCI
+	 * via HVC instead; the hybrid test DTB copies virt's psci node
+	 * for that reason.)
+	 */
+	psci {
+		compatible = "arm,psci-1.0";
+		method = "smc";
+	};
+
 	soc: soc {
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -339,18 +352,6 @@
 				     <GIC_PPI 2 0xf08>,
 				     <GIC_PPI 3 0xf08>,
 				     <GIC_PPI 0 0xf08>;
-		};
-
-		/*
-		 * All CPU nodes use enable-method = "psci", so the kernel
-		 * looks /psci up in DT to initialise PSCI (CPU_ON etc.).
-		 * On SM7150 hardware PSCI is exposed by Qualcomm EL3 (TZ)
-		 * via SMC. (QEMU virt exposes PSCI via HVC instead; the
-		 * hybrid test DTB copies virt's psci node for that reason.)
-		 */
-		psci {
-			compatible = "arm,psci-1.0";
-			method = "smc";
 		};
 
 		sleep_clk: sleep-clk {
