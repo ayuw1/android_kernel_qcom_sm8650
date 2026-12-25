@@ -58,6 +58,20 @@ androidboot.init_fatal_reboot_target=recovery`.
   `tools/` (verified by listing the zip); installer backs up boot,
   refuses header<2 images, verifies the flashed boot partition and
   the header kernel size before reporting success.
+- QEMU smoke test (QEMU 11.0.2, `virt` machine, cortex-a57, 2G RAM,
+  harness in `scripts/surya/qemu-test/`, logs in `qemu-test/logs/`):
+  the surya `Image` (extracted from the AnyKernel zip) booted with
+  QEMU's generated virt DTB + a tiny initramfs reaches userspace:
+  `Run /init as init process` -> init prints
+  `SURYA-QEMU-TEST: init reached userspace on QEMU virt` ->
+  `reboot: Power down`, QEMU exits 0. This proves the Image executes
+  on a generic ARMv8 machine; **no Qualcomm driver probes in this
+  setup** (the virt DTB has no qcom nodes — only 3 "qcom" mentions in
+  the whole log, all from the built-in cmdline/earlycon). Booting the
+  same Image with the **surya DTB** on virt produced no serial output
+  and hung (60s timeout) — expected, since the GIC/clock/UART
+  described by the surya DTS do not exist on virt. Neither result is
+  a hardware boot test.
 - Getting the generic-defconfig kernel to link on this ACK tree
   required fragment-only fixes (see surya.fragment comments):
   disable drivers that are broken in this tree regardless of SoC
