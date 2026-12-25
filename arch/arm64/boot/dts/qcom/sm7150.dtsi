@@ -1,0 +1,714 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2019-2024, The Linux Foundation. All rights reserved.
+ *
+ * SM7150 (SDMMAGPIE, qcom,msm-id 365) SoC support for the Xiaomi Poco X3
+ * NFC (surya).  This is a stage-1 upstream-style port onto the 6.1 tree:
+ * register maps are taken from the known-booting 5.4 SDMMAGPIE DTS in
+ * Aghskdhy/android_kernel_qcom_sm8350 (arena/7ec4e26a), but every node
+ * uses bindings that actually exist in this 6.1 tree (sm6150 clock,
+ * pinctrl, interconnect and LLCC drivers, generic cpufreq-hw, geni
+ * serial/i2c, sdhci-msm, ufshc-qcom).
+ *
+ * Deliberately NOT described yet (no driver for SM6150/SM7150 exists in
+ * this tree, verified by grep): vendor MDSS/DSI display + surya panel,
+ * CamSS camera, KGSL GPU, LPASS audio, USB3 QMP PHY, IPA, remoteprocs.
+ * See scripts/surya/README.md ("Porting status") before enabling them.
+ */
+
+#include <dt-bindings/clock/qcom,gcc-sm6150.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/interconnect/qcom,sm6150.h>
+#include <dt-bindings/soc/qcom,rpmh-rsc.h>
+
+/ {
+	model = "Qualcomm Technologies, Inc. SM7150";
+	compatible = "qcom,sm7150";
+	qcom,msm-id = <365 0x0>;
+	qcom,msm-name = "SDMMAGPIE";
+	interrupt-parent = <&intc>;
+
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	/*
+	 * Placeholder, same convention as the 5.4 base DTS: the Xiaomi
+	 * bootloader (ABL) fills the real memory map for the appended DTB.
+	 */
+	memory {
+		device_type = "memory";
+		reg = <0 0 0 0>;
+	};
+
+	aliases {
+		serial0 = &uart_se8;
+		i2c0 = &qupv3_se9_i2c;
+		ufshc0 = &ufshc_mem;
+		mmc1 = &sdhc_2;
+	};
+
+	cpus {
+		#address-cells = <2>;
+		#size-cells = <0>;
+
+		CPU0: cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x0 0x0>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1024>;
+			qcom,freq-domain = <&cpufreq_hw 0>;
+			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
+
+			L2_0: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		CPU1: cpu@100 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x0 0x100>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1024>;
+			qcom,freq-domain = <&cpufreq_hw 0>;
+			next-level-cache = <&L2_100>;
+			#cooling-cells = <2>;
+
+			L2_100: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		CPU2: cpu@200 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x0 0x200>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1024>;
+			qcom,freq-domain = <&cpufreq_hw 0>;
+			next-level-cache = <&L2_200>;
+			#cooling-cells = <2>;
+
+			L2_200: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		CPU3: cpu@300 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x0 0x300>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1024>;
+			qcom,freq-domain = <&cpufreq_hw 0>;
+			next-level-cache = <&L2_300>;
+			#cooling-cells = <2>;
+
+			L2_300: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		CPU4: cpu@400 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x0 0x400>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1024>;
+			qcom,freq-domain = <&cpufreq_hw 0>;
+			next-level-cache = <&L2_400>;
+			#cooling-cells = <2>;
+
+			L2_400: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		CPU5: cpu@500 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x0 0x500>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1024>;
+			qcom,freq-domain = <&cpufreq_hw 0>;
+			next-level-cache = <&L2_500>;
+			#cooling-cells = <2>;
+
+			L2_500: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		CPU6: cpu@600 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a76";
+			reg = <0x0 0x600>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1740>;
+			qcom,freq-domain = <&cpufreq_hw 1>;
+			next-level-cache = <&L2_600>;
+			#cooling-cells = <2>;
+
+			L2_600: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		CPU7: cpu@700 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a76";
+			reg = <0x0 0x700>;
+			enable-method = "psci";
+			capacity-dmips-mhz = <1740>;
+			qcom,freq-domain = <&cpufreq_hw 1>;
+			next-level-cache = <&L2_700>;
+			#cooling-cells = <2>;
+
+			L2_700: l2-cache {
+				compatible = "arm,arch-cache";
+				cache-level = <2>;
+				next-level-cache = <&L3_0>;
+			};
+		};
+
+		L3_0: l3-cache {
+			compatible = "arm,arch-cache";
+			cache-level = <3>;
+		};
+
+		cpu-map {
+			cluster0 {
+				core0 { cpu = <&CPU0>; };
+				core1 { cpu = <&CPU1>; };
+				core2 { cpu = <&CPU2>; };
+				core3 { cpu = <&CPU3>; };
+				core4 { cpu = <&CPU4>; };
+				core5 { cpu = <&CPU5>; };
+			};
+
+			cluster1 {
+				core0 { cpu = <&CPU6>; };
+				core1 { cpu = <&CPU7>; };
+			};
+		};
+	};
+
+	psi {
+		compatible = "qcom,psi";
+	};
+
+	soc: soc {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges = <0 0 0 0 0xffffffff>;
+		compatible = "simple-bus";
+
+		reserved-memory {
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+
+			hyp_mem: hyp-region@85700000 {
+				no-map;
+				reg = <0x0 0x85700000 0x0 0x600000>;
+			};
+
+			xbl_mem: xbl-region@85c00000 {
+				reg = <0x0 0x85c00000 0x0 0x200000>;
+			};
+
+			aop_mem: aop-region@85e00000 {
+				no-map;
+				reg = <0x0 0x85e00000 0x0 0x1ff000>;
+			};
+
+			sec_apps_mem: sec_apps_region@85fff000 {
+				no-map;
+				reg = <0x0 0x85fff000 0x0 0x1000>;
+			};
+
+			smem_region: smem@86000000 {
+				no-map;
+				reg = <0x0 0x86000000 0x0 0x200000>;
+			};
+
+			removed_region: removed_region@86200000 {
+				no-map;
+				reg = <0 0x86200000 0 0x2d00000>;
+			};
+
+			pil_camera_mem: camera_region@8ab00000 {
+				no-map;
+				reg = <0 0x8ab00000 0 0x500000>;
+			};
+
+			pil_modem_mem: modem_region@8b000000 {
+				no-map;
+				reg = <0 0x8b000000 0 0x8400000>;
+			};
+
+			pil_video_mem: pil_video_region@93400000 {
+				no-map;
+				reg = <0 0x93400000 0 0x500000>;
+			};
+
+			pil_cdsp_mem: cdsp_regions@93900000 {
+				no-map;
+				reg = <0 0x93900000 0 0x1e00000>;
+			};
+
+			pil_adsp_mem: pil_adsp_region@95700000 {
+				no-map;
+				reg = <0 0x95700000 0 0x1e00000>;
+			};
+
+			wlan_msa_mem: wlan_msa_region@97500000 {
+				no-map;
+				reg = <0 0x97500000 0 0x180000>;
+			};
+
+			npu_mem: npu_region@97680000 {
+				no-map;
+				reg = <0 0x97680000 0 0x80000>;
+			};
+
+			pil_ipa_fw_mem: ips_fw_region@97700000 {
+				no-map;
+				reg = <0 0x97700000 0 0x10000>;
+			};
+
+			pil_ipa_gsi_mem: ipa_gsi_region@97710000 {
+				no-map;
+				reg = <0 0x97710000 0 0x5000>;
+			};
+
+			pil_gpu_mem: gpu_region@97715000 {
+				no-map;
+				reg = <0 0x97715000 0 0x2000>;
+			};
+
+			qseecom_mem: qseecom_region@9e400000 {
+				compatible = "shared-dma-pool";
+				no-map;
+				reg = <0 0x9e400000 0 0x1400000>;
+			};
+
+			cdsp_sec_mem: cdsp_sec_regions@9f800000 {
+				no-map;
+				reg = <0x0 0x9f800000 0x0 0x1e00000>;
+			};
+		};
+
+		intc: interrupt-controller@17a00000 {
+			compatible = "arm,gic-v3";
+			#interrupt-cells = <3>;
+			interrupt-controller;
+			#redistributor-regions = <1>;
+			redistributor-stride = <0x0 0x20000>;
+			reg = <0x17a00000 0x10000>,
+			      <0x17a60000 0x100000>;
+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-parent = <&intc>;
+		};
+
+		pdc: interrupt-controller@b220000 {
+			compatible = "qcom,sm6150-pdc", "qcom,pdc";
+			reg = <0xb220000 0x30000>, <0x17c000f0 0x60>;
+			qcom,pdc-ranges = <0 480 94>, <94 609 31>, <125 63 1>;
+			#interrupt-cells = <2>;
+			interrupt-parent = <&intc>;
+			interrupt-controller;
+		};
+
+		timer {
+			compatible = "arm,armv8-timer";
+			interrupts = <GIC_PPI 1 0xf08>,
+				     <GIC_PPI 2 0xf08>,
+				     <GIC_PPI 3 0xf08>,
+				     <GIC_PPI 0 0xf08>;
+		};
+
+		sleep_clk: sleep-clk {
+			compatible = "fixed-clock";
+			clock-frequency = <32764>;
+			#clock-cells = <0>;
+		};
+
+		xtal: xo-board {
+			compatible = "fixed-clock";
+			clock-frequency = <19200000>;
+			#clock-cells = <0>;
+		};
+
+		apps_rsc: rsc@18200000 {
+			label = "apps_rsc";
+			compatible = "qcom,rpmh-rsc";
+			reg = <0x18200000 0x10000>,
+			      <0x18210000 0x10000>,
+			      <0x18220000 0x10000>;
+			reg-names = "drv-0", "drv-1", "drv-2";
+			interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
+			qcom,tcs-offset = <0xd00>;
+			qcom,drv-id = <2>;
+			qcom,tcs-config = <ACTIVE_TCS  2>,
+					  <SLEEP_TCS   3>,
+					  <WAKE_TCS    3>,
+					  <CONTROL_TCS 1>;
+
+			apps_bcm_voter: bcm_voter {
+				compatible = "qcom,bcm-voter";
+			};
+
+			rpmhcc: qcom,rpmhclk {
+				compatible = "qcom,sm6150-rpmh-clk";
+				#clock-cells = <1>;
+			};
+		};
+
+		cmd_db: cmd-db@0xc3f000c {
+			compatible = "qcom,cmd-db";
+			reg = <0 0xc3f000c 0 8>;
+		};
+
+		gcc: clock-controller@100000 {
+			compatible = "qcom,sm6150-gcc";
+			reg = <0 0x100000 0 0x1f0000>;
+			clocks = <&rpmhcc RPMH_CXO_CLK>,
+				 <&rpmhcc RPMH_CXO_CLK_A>, <&sleep_clk>;
+			clock-names = "bi_tcxo", "bi_tcxo_ao", "sleep_clk";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
+		};
+
+		camcc: clock-controller@ad00000 {
+			compatible = "qcom,sm6150-camcc";
+			reg = <0 0xad00000 0 0x10000>;
+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&sleep_clk>;
+			clock-names = "bi_tcxo", "sleep_clk";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
+		};
+
+		dispcc: clock-controller@af00000 {
+			compatible = "qcom,sm6150-dispcc";
+			reg = <0 0xaf00000 0 0x20000>;
+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&sleep_clk>;
+			clock-names = "bi_tcxo", "sleep_clk";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
+		};
+
+		gpucc: clock-controller@5090000 {
+			compatible = "qcom,sm6150-gpucc";
+			reg = <0 0x5090000 0 0x9000>;
+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&sleep_clk>;
+			clock-names = "bi_tcxo", "sleep_clk";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
+		};
+
+		videocc: clock-controller@ab00000 {
+			compatible = "qcom,sm6150-videocc";
+			reg = <0 0xab00000 0 0x10000>;
+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&sleep_clk>;
+			clock-names = "bi_tcxo", "sleep_clk";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
+		};
+
+		llcc: cache-controller@9200000 {
+			compatible = "qcom,sm6150-llcc";
+			reg = <0 0x9200000 0 0xd0000>,
+			      <0 0x9600000 0 0x50000>;
+			reg-names = "llcc_base", "llcc_broadcast_base";
+		};
+
+		system_noc: interconnect@1620000 {
+			compatible = "qcom,sm6150-system_noc";
+			reg = <0 0x1620000 0 0x18080>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "hlos";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		config_noc: interconnect@1500000 {
+			compatible = "qcom,sm6150-config_noc";
+			reg = <0 0x1500000 0 0x28000>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "hlos";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		aggre1_noc: interconnect@16e0000 {
+			compatible = "qcom,sm6150-aggre1_noc";
+			reg = <0 0x16e0000 0 0x11080>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "hlos";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		aggre2_noc: interconnect@1700000 {
+			compatible = "qcom,sm6150-aggre2_noc";
+			reg = <0 0x1700000 0 0x1f080>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "hlos";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		compute_noc: interconnect@80a8000 {
+			compatible = "qcom,sm6150-compute_noc";
+			reg = <0 0x80a8000 0 0x1400>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "hlos";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		dc_noc: interconnect@9160000 {
+			compatible = "qcom,sm6150-dc_noc";
+			reg = <0 0x9160000 0 0x3200>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "hlos";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		gem_noc: interconnect@9680000 {
+			compatible = "qcom,sm6150-gem_noc";
+			reg = <0 0x9680000 0 0x3e200>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "apps";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		mmss_noc: interconnect@1740000 {
+			compatible = "qcom,sm6150-mmss_noc";
+			reg = <0 0x1740000 0 0x1c100>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voter-names = "hlos";
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		mc_virt: interconnect@0 {
+			compatible = "qcom,sm6150-mc_virt";
+			reg = <0 0 0 0>;
+			#interconnect-cells = <1>;
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		camnoc_virt: interconnect-camnoc-virt {
+			compatible = "qcom,sm6150-camnoc_virt";
+			#interconnect-cells = <1>;
+			qcom,bcm-voters = <&apps_bcm_voter>;
+		};
+
+		osm_l3: interconnect@18321000 {
+			/* No sm6150 entry in icc-osm-l3.c; sm8150 fallback, unverified. */
+			compatible = "qcom,sm8150-osm-l3";
+			reg = <0 0x18321000 0 0x1400>;
+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&gcc GPLL0>;
+			clock-names = "xo", "alternate";
+			#interconnect-cells = <1>;
+		};
+
+		cpufreq_hw: cpufreq@18323000 {
+			compatible = "qcom,cpufreq-hw";
+			reg = <0 0x18323000 0 0x1400>,
+			      <0 0x18325800 0 0x1400>;
+			reg-names = "freq-domain0", "freq-domain1";
+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&gcc GPLL0>;
+			clock-names = "xo", "alternate";
+			#freq-domain-cells = <1>;
+		};
+
+		spmi_bus: spmi@c440000 {
+			compatible = "qcom,spmi-pmic-arb";
+			reg = <0 0xc440000 0 0x1100>,
+			      <0 0xc600000 0 0x2000000>,
+			      <0 0xe600000 0 0x100000>,
+			      <0 0xe700000 0 0xa0000>,
+			      <0 0xc40a000 0 0x26000>;
+			reg-names = "core", "chnls", "obsrvr", "intr", "cnfg";
+			interrupts-extended = <&pdc 1 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "periph_irq";
+			interrupt-controller;
+			#interrupt-cells = <4>;
+			#address-cells = <2>;
+			#size-cells = <0>;
+			qcom,channel = <0>;
+			qcom,ee = <0>;
+		};
+
+		tlmm: pinctrl@3400000 {
+			compatible = "qcom,sm6150-pinctrl";
+			reg = <0 0x3400000 0 0xdc2000>,
+			      <0 0x17c000f0 0 0x60>;
+			reg-names = "pinctrl", "spi_cfg";
+			interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 209 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 210 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 211 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 212 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 213 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 214 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 215 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 216 IRQ_TYPE_LEVEL_HIGH>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+			wakeup-parent = <&pdc>;
+		};
+
+		/*
+		 * QUPv3 SE8 on wrapper1 is surya's debug UART
+		 * (reference serial0 = qupv3_se8_2uart @0xa88000, SPI 355).
+		 * The bootloader already muxes/configures the pins, so no
+		 * pinctrl state is referenced.
+		 */
+		uart_se8: serial@a88000 {
+			compatible = "qcom,geni-debug-uart";
+			reg = <0 0xa88000 0 0x4000>;
+			clock-names = "se";
+			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
+			interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
+			status = "disabled";
+		};
+
+		qupv3_se9_i2c: i2c@a8c000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0 0xa8c000 0 0x4000>;
+			clock-names = "se";
+			clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
+			interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		ufsphy_mem: phy@1d87000 {
+			compatible = "qcom,sm8150-qmp-ufs-phy";
+			reg = <0 0x1d87000 0 0x1c0>;
+			#phy-cells = <0>;
+			clock-names = "ref", "ref_aux";
+			clocks = <&gcc GCC_UFS_MEM_CLKREF_CLK>,
+				 <&gcc GCC_UFS_PHY_PHY_AUX_CLK>;
+			resets = <&ufsphy_mem 0>;
+			status = "disabled";
+		};
+
+		ufshc_mem: ufshc@1d84000 {
+			compatible = "qcom,sm8150-ufshc", "qcom,ufshc",
+				     "jedec,ufs-2.0";
+			reg = <0 0x1d84000 0 0x3000>,
+			      <0 0x1d90000 0 0x8000>;
+			reg-names = "std", "ice";
+			interrupts = <GIC_SPI 265 IRQ_TYPE_LEVEL_HIGH>;
+			phys = <&ufsphy_mem>;
+			phy-names = "ufsphy";
+			lanes-per-direction = <1>;
+			#reset-cells = <1>;
+			resets = <&gcc GCC_UFS_PHY_BCR>;
+			reset-names = "rst";
+			clock-names =
+				"core_clk",
+				"bus_aggr_clk",
+				"iface_clk",
+				"core_clk_unipro",
+				"core_clk_ice",
+				"ref_clk",
+				"tx_lane0_sync_clk",
+				"rx_lane0_sync_clk";
+			clocks =
+				<&gcc GCC_UFS_PHY_AXI_CLK>,
+				<&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>,
+				<&gcc GCC_UFS_PHY_AHB_CLK>,
+				<&gcc GCC_UFS_PHY_UNIPRO_CORE_CLK>,
+				<&gcc GCC_UFS_PHY_ICE_CORE_CLK>,
+				<&rpmhcc RPMH_CXO_CLK>,
+				<&gcc GCC_UFS_PHY_TX_SYMBOL_0_CLK>,
+				<&gcc GCC_UFS_PHY_RX_SYMBOL_0_CLK>;
+			freq-table-hz =
+				<50000000 200000000>,
+				<0 0>,
+				<0 0>,
+				<37500000 150000000>,
+				<75000000 300000000>,
+				<0 0>,
+				<0 0>,
+				<0 0>;
+			interconnects = <&aggre1_noc MASTER_UFS_MEM &mc_virt SLAVE_EBI1>,
+					<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_UFS_MEM_CFG>;
+			interconnect-names = "ufs-ddr", "cpu-ufs";
+			status = "disabled";
+		};
+
+		sdhc_2: mmc@8804000 {
+			compatible = "qcom,sdm845-sdhci", "qcom,sdhci-msm-v5";
+			reg = <0 0x8804000 0x0 0x1000>;
+
+			interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 222 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "hc_irq", "pwr_irq";
+
+			clocks = <&gcc GCC_SDCC2_AHB_CLK>,
+				 <&gcc GCC_SDCC2_APPS_CLK>,
+				 <&rpmhcc RPMH_CXO_CLK>;
+			clock-names = "iface", "core", "xo";
+
+			bus-width = <4>;
+			interconnects = <&aggre1_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1>,
+					<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2>;
+			interconnect-names = "sdhc-ddr", "cpu-sdhc";
+			qcom,dll-config = <0x0007642c>;
+			qcom,ddr-config = <0x80040868>;
+
+			status = "disabled";
+		};
+
+		wdog: watchdog@17c10000 {
+			compatible = "qcom,apss-wdt-sm8150";
+			reg = <0 0x17c10000 0 0x1000>;
+			interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		aoss_qmp: power-controller@1820000 {
+			compatible = "qcom,sm6150-aoss-qmp";
+			reg = <0 0x1820000 0 0x400>;
+			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>;
+			#power-domain-cells = <1>;
+		};
+
+		prng: rng@18320000 {
+			compatible = "qcom,prng";
+			reg = <0 0x18320000 0 0x10000>;
+			clocks = <&gcc GCC_PRNG_AHB_CLK>;
+			clock-names = "core";
+		};
+	};
+};
+
+#include "pm6150.dtsi"

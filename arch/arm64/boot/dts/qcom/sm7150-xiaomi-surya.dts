@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Xiaomi Poco X3 NFC (surya, also sold as karna in India) — stage-1
+ * board file for the 6.1 SM7150 port.  See scripts/surya/README.md for
+ * exactly what this does and does not bring up yet.
+ *
+ * msm-id 365 / board-id 34 are copied from the booting 5.4 surya port
+ * (sdmmagpie-idp-overlay.dts in Aghskdhy/android_kernel_qcom_sm8350).
+ * Bootloader board name is "sm6150" (LineageOS surya BoardConfig).
+ */
+
+/dts-v1/;
+
+#include "sm7150.dtsi"
+#include <dt-bindings/input/input.h>
+
+/ {
+	model = "Xiaomi Poco X3 NFC (surya)";
+	compatible = "xiaomi,sm7150-surya", "qcom,sm7150";
+	qcom,board-id = <34 0>;
+
+	chosen {
+		/*
+		 * Console for the debug UART plus the command line from
+		 * LineageOS android_device_xiaomi_surya BoardConfig.mk
+		 * (BOARD_KERNEL_CMDLINE).  When flashed via AnyKernel the
+		 * boot image cmdline is kept by the installer, so this is
+		 * a fallback for direct Image+dtb boots as well.
+		 */
+		stdout-path = "serial0:115200n8";
+		bootargs = "console=ttyMSM0,115200n8 earlycon=qcom_geni,0xa88000 \
+			androidboot.hardware=qcom service_locator.enable=1 \
+			lpm_levels.sleep_disabled=1 loop.max_part=7 \
+			androidboot.init_fatal_reboot_target=recovery";
+	};
+
+	/*
+	 * Power key is provided through pm6150 PON (pm6150.dtsi) once
+	 * CONFIG_INPUT_PM8941_PWRKEY is enabled; no board-specific
+	 * GPIO keys exist on surya.
+	 */
+};
+
+&uart_se8 {
+	status = "okay";
+};
+
+&qupv3_se9_i2c {
+	status = "okay";
+};
+
+/* microSD slot (SDCC2).  No board GPIOs are referenced: the slot is
+ * polled, which is sufficient for first-stage init to find it. */
+&sdhc_2 {
+	status = "okay";
+};
+
+/*
+ * Internal UFS 2.1 storage.  The HC and PHY are described with sm8150
+ * fallback compatibles (no sm6150 entries exist in ufs-qcom or
+ * phy-qcom-qmp-ufs in this tree) and stay DISABLED until the PHY
+ * tuning/lane configuration is validated on hardware; enabling them
+ * blind can hang the boot.  See scripts/surya/README.md.
+ */
+&ufsphy_mem {
+	status = "disabled";
+};
+
+&ufshc_mem {
+	status = "disabled";
+};
